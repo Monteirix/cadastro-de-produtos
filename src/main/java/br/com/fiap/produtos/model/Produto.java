@@ -15,7 +15,7 @@ public class Produto {
 
     private Categoria categoria;
 
-    public Produto(){
+    public Produto() {
 
     }
 
@@ -36,56 +36,60 @@ public class Produto {
         this.setCategoria(categoria);
 
 
-
-
     }
 
     public long getId() {
         return Id;
     }
 
-    public void setId(long id) {
+    public Produto setId(long id) {
         Id = id;
+        return this;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public Produto setNome(String nome) {
         this.nome = nome;
+        return this;
     }
 
     public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricao(String descricao) {
+    public Produto setDescricao(String descricao) {
         this.descricao = descricao;
+        return this;
     }
 
     public BigDecimal getPreco() {
         return preco;
     }
 
-    public void setPreco(BigDecimal preco) {
+    public Produto setPreco(BigDecimal preco) {
         this.preco = preco;
+        return this;
     }
 
     public LocalDateTime getDataDeCadastro() {
         return dataDeCadastro;
     }
 
-    public void setDataDeCadastro(LocalDateTime dataDeCadastro) {
+    public Produto setDataDeCadastro(LocalDateTime dataDeCadastro) {
         this.dataDeCadastro = dataDeCadastro;
+        return this;
     }
 
     public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(Categoria categoria) {
+    public Produto setCategoria(Categoria categoria) {
         this.categoria = categoria;
+        return this;
     }
 
     @Override
@@ -104,4 +108,5 @@ public class Produto {
     public String toString() {
         return nome.toUpperCase();
     }
+
 }
