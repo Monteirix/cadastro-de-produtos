@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Produto {
-    private long Id;
+    private Long Id;
 
     private String nome;
     private String descricao;
@@ -19,7 +19,7 @@ public class Produto {
 
     }
 
-    public Produto(long id, String nome, String descricao, BigDecimal preco, LocalDateTime dataDeCadastro, Categoria categoria) {
+    public Produto(Long id, String nome, String descricao, BigDecimal preco, LocalDateTime dataDeCadastro, Categoria categoria) {
         setId(id);
         this.setNome(nome);
         this.setDescricao(descricao);
@@ -38,7 +38,7 @@ public class Produto {
 
     }
 
-    public long getId() {
+    public Long getId() {
         return Id;
     }
 
@@ -96,12 +96,12 @@ public class Produto {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Produto produto = (Produto) o;
-        return Id == produto.Id;
+        return Objects.equals(nome, produto.nome);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(Id);
+        return Objects.hashCode(nome);
     }
 
     @Override

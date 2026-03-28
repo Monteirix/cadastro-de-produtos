@@ -3,13 +3,13 @@ package br.com.fiap.produtos.model;
 import java.util.Objects;
 
 public class Categoria {
-    private long id;
+    private Long id;
     private String nome;
 
     public Categoria() {
     }
 
-    public Categoria(long id, String nome) {
+    public Categoria(Long id, String nome) {
         this.setId(id);
         this.setNome(nome);
     }
@@ -18,11 +18,11 @@ public class Categoria {
         this.setNome(nome);
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public Categoria setId(long id) {
+    public Categoria setId(Long id) {
         this.id = id;
         return this;
     }
