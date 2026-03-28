@@ -3,7 +3,6 @@ package br.com.fiap.produtos.repository;
 import br.com.fiap.produtos.model.Categoria;
 
 import javax.swing.*;
-import java.util.Collections;
 import java.util.List;
 import java.util.Vector;
 
@@ -12,7 +11,7 @@ public class CategoriaCollectionRepository {
 
     static   {
         categorias = new Vector<>();
-        Categoria eletronicos = new Categoria(1l,"Eletronicos");
+        Categoria eletronicos = new Categoria(1l,"Eletrônicos");
         Categoria celulares = new Categoria(2l,"Celulares");
         Categoria livros = new Categoria(3l,"Livros");
 
@@ -24,11 +23,11 @@ public class CategoriaCollectionRepository {
     public static List<Categoria> findAll(){
         return categorias;
     }
-    public static List<Categoria> findById(Long id){
-        return Collections.singletonList(categorias.stream()
+    public static Categoria findById(Long id){
+        return  categorias.stream()
                 .filter(c -> c.getId().equals(id))
                 .findFirst()
-                .orElse(null));
+                .orElse(null);
 
     }
     public static List<Categoria> findByNome(String nome){
