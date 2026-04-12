@@ -7,9 +7,7 @@ import br.com.fiap.produtos.repository.ProdutoCollectionRepository;
 import br.com.fiap.produtos.view.CategoriaView;
 import br.com.fiap.produtos.view.Opcao;
 import br.com.fiap.produtos.view.OpcaoView;
-
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import br.com.fiap.produtos.view.ProdutoView;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -23,6 +21,7 @@ public class Main {
             switch (opcao) {
                 case CADASTRAR_CATEGORIA -> cadastrarCategoria();
                 case CADASTRAR_PRODUTO -> cadastrarProduto();
+                case ALTERAR_PRODUITO -> alterarProduto();
                 case CONSULTAR_PRODUTO_POR_ID -> consultarProdutoPorId();
                 case CONSULTAR_PRODUTO_POR_CATEGORIA -> consultarProdutoPorCategoria();
 
@@ -32,6 +31,11 @@ public class Main {
         } while (opcao != Opcao.ENCERRAR_SISTEMA);
 
 
+    }
+
+    private static void alterarProduto() {
+        Produto produto = ProdutoView.select(null);
+        ProdutoView.update(produto);
     }
 
     private static void encerrarOSistema() {
@@ -48,14 +52,17 @@ public class Main {
     }
 
     private static void cadastrarProduto() {
-        
+        Produto produto = ProdutoView.form(new Produto());
+        ProdutoCollectionRepository.save(produto);
+        ProdutoView.sucesso(produto);
+
     }
 
     private static void cadastrarCategoria() {
 
 
         CategoriaView view = new CategoriaView();
-        Categoria categoria =  view.form();
+        Categoria categoria =  view.form(new Categoria());
         CategoriaCollectionRepository.save(categoria);
         view.sucesso(categoria);
         

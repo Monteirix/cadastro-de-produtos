@@ -26,13 +26,13 @@ public class CategoriaView {
             JOptionPane.showMessageDialog(null, "Categoria Salva com Sucesso");
         }
 
-    public void suceco(Categoria categoria){
+        public void suceco(Categoria categoria){
         JOptionPane.showMessageDialog(null, "Categoria "+ categoria.getNome()+ "foi Salva com Sucesso");
 
     }
 
-    public static Categoria form(){
-        String nome = JOptionPane.showInputDialog(null, "Informe o nome da Categoria");
+    public static Categoria form(Categoria categoria){
+        String nome = JOptionPane.showInputDialog(null, "Informe o nome da Categoria",categoria !=null?  categoria.getNome(): "");
 
         return new Categoria(nome);
          }
