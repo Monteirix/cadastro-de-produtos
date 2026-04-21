@@ -45,6 +45,9 @@ public class ProdutoCollectionRepository {
     }
 
     public static Produto findById(Long id) {
-        return c
+         return produtos.stream()
+                .filter(produto -> produto.getId().equals(id))
+                .findFirst()
+                .orElse(null);
     }
 }
