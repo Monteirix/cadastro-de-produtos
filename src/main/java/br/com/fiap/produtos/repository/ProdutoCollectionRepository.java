@@ -40,4 +40,11 @@ public class ProdutoCollectionRepository {
             return null;
         }
     }
+    public static List<Produto> findByCategoria(Categoria categoria) {
+        return produtos.stream().filter(p->p.getCategoria().equals(categoria)).toList();
+    }
+
+    public static Produto findById(Long id) {
+        return c
+    }
 }

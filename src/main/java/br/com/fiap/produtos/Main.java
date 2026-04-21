@@ -9,6 +9,11 @@ import br.com.fiap.produtos.view.Opcao;
 import br.com.fiap.produtos.view.OpcaoView;
 import br.com.fiap.produtos.view.ProdutoView;
 
+import javax.swing.*;
+import java.util.List;
+
+import static br.com.fiap.produtos.view.ProdutoView.show;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -43,12 +48,36 @@ public class Main {
     }
 
     private static void consultarProdutoPorCategoria() {
+        Categoria categoria = CategoriaView.select( null);
 
-        
+        List<Produto> produtos = ProdutoCollectionRepository.findByCategoria(categoria);
+        if(produtos.isEmpty()){
+            JOptionPane.showMessageDialog(null, "Não encontramos o produto com a categoria: " + categoria.getNome());
+        }else{
+            produtos.forEach(ProdutoView::show);
+            produtos.forEach(System.out::println);
+        }
+
+
+
     }
 
-    private static void consultarProdutoPorId() {
-        
+    private static void consultarprodutoporid() {
+        Long id = 0l;
+        do {
+            try {
+                id = Long.parseLong(JOptionPane.showInputDialog("Informe o id do produto"));
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Id inválido!");
+            }
+        } while (id <= 0);
+
+        Produto p = ProdutoCollectionRepository.findById(id);
+        if (p != null) {
+            ProdutoView.show(p);
+        } else {
+            JOptionPane.showMessageDialog(null, "Produto não encontrado!");
+        }
     }
 
     private static void cadastrarProduto() {
